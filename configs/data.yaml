@@ -1,0 +1,29 @@
+# Data config: which CSV to use, which columns go in and out, and how to split the rows.
+
+# Path to the CSV file, relative to the project folder
+path: data/shoulder_spectrum_train_D1_D2_L2.csv
+
+inputs: [dip_932.74, dip_935.81, dip_938.88, dip_941.95, dip_945.02, dip_948.10, dip_951.17, dip_954.24, dip_957.32, dip_960.40, dip_963.47, dip_966.55, dip_969.63, dip_972.71, dip_975.79, dip_978.88, dip_981.96, dip_985.05, dip_988.13, dip_991.22, dip_994.31, dip_997.40]
+outputs: [moisture_wb_pct]
+
+# How to divide the rows. Optional: leave out to use these defaults.
+#   train      - the networks learn from these rows
+#   validation - used to compare networks and to stop training when they stop improving
+#   test       - kept aside until the end, for an honest final score
+split:
+  train: 0.70
+  validation: 0.15
+  test: 0.15
+  seed: 42          # same seed gives the same split every run
+
+# Optional: choose the set for each row yourself instead of using the ratios above.
+# The CSV then needs this column, with "train", "validation" or "test" in every row.
+split_column: split
+
+# Optional: cross-validation, for small datasets. Leave out for a normal train / validation split.
+# The train and validation rows are put together and divided into folds. Each trial trains one
+# network per fold, each time validating on a different fold, and its score is the average.
+# The test rows stay aside as before.
+cross_validation:
+  folds: 3
+  group_columns: [series]   # rows with the same values stay in the same fold (e.g. shots of one sample)

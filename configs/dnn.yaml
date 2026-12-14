@@ -1,0 +1,50 @@
+# DNN config: starting hyperparameters, what the search may try, and which models to keep.
+
+# Name of this run. The results go to results/<run_name>_<date_time>/
+run_name: DNN_spectrum_shoulder_TestL1_50trials
+
+# Hyperparameters of the first trial: your best guess.
+# The search starts here, so this is the baseline it has to beat.
+start:
+  layers: [64, 64]        # neurons in each hidden layer: [64, 64] = two layers of 64
+  activation: relu        # function each neuron applies to its output
+  learning_rate: 0.001    # how big a step the network takes each time it adjusts its weights
+  batch_size: 32          # rows the network looks at before each adjustment
+  dropout: 0.0            # share of neurons randomly switched off during training, against overfitting
+
+search:
+  n_trials: 50            # how many networks to train
+  timeout_minutes: 60     # stop early after this time, even if not all trials are done (null = no limit)
+  metric: rmse             # score on the validation set that guides which settings to try next: mae | rmse | mae_rmse
+
+  # What the search may try for each hyperparameter:
+  #   {min: .., max: ..}  - any value in this range
+  #   [a, b, c]           - one of these choices
+  space:
+    n_layers: {min: 1, max: 4}
+    units: {min: 16, max: 256}                             # neurons per layer
+    activation: [relu, tanh, gelu]
+    learning_rate: {min: 0.0001, max: 0.01, log: true}     # log: small values tried as often as large
+    batch_size: [16, 32, 64]
+    dropout: {min: 0.0, max: 0.3}
+
+training:
+  max_epochs: 500         # an epoch is one pass through all training rows
+  patience: 20            # stop when the validation score has not improved for this many epochs
+  loss: mse               # what the network minimises while learning: mse | mae | huber
+
+# Which model files to keep after the search. The scores of all trials are saved either way.
+#   best_n         - keep the N best trials by each score             (number per score: N)
+#   within_percent - keep every trial within X% of the best score     (number per score: X)
+#   all            - keep every model file                            (scores not used)
+# Scores, measured on the validation set (lower is better):
+#   mae      - mean absolute error: the average size of the error
+#   rmse     - root mean squared error: like mae, but big errors count much more
+#   mae_rmse - (mae + rmse) / 2: a balance of the two
+# A model that qualifies for several scores is kept once.
+keep_models:
+  mode: best_n
+  scores:
+    mae: 3
+    rmse: 3
+    mae_rmse: 3

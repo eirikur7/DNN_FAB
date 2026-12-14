@@ -1,0 +1,19 @@
+# Train on series 1 (D1, L1), test on all of series 2 (D2, L2). Shoulder spectrum (works live).
+path: data/shoulder_spectrum_split_run.csv
+
+inputs: [dip_932.74, dip_935.81, dip_938.88, dip_941.95, dip_945.02, dip_948.10, dip_951.17, dip_954.24, dip_957.32, dip_960.40, dip_963.47, dip_966.55, dip_969.63, dip_972.71, dip_975.79, dip_978.88, dip_981.96, dip_985.05, dip_988.13, dip_991.22, dip_994.31, dip_997.40]
+outputs: [moisture_wb_pct]
+
+split:
+  train: 0.70
+  validation: 0.15
+  test: 0.15
+  seed: 42
+
+# split column: D1/L1 rows are train or validation, D2/L2 rows are test
+split_column: split
+
+# 2 folds grouped by series: train on D1 and validate on L1, then the other way round
+cross_validation:
+  folds: 2
+  group_columns: [series]
