@@ -1,7 +1,7 @@
 # DNN config: starting hyperparameters, what the search may try, and which models to keep.
 
 # Name of this run. The results go to results/<run_name>_<date_time>/
-run_name: DNN_spectrum_shoulder_TestL1_50trials
+run_name: DNN_spectrum_dip_depth_TestD1_50trials
 
 # Hyperparameters of the first trial: your best guess.
 # The search starts here, so this is the baseline it has to beat.
